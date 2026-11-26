@@ -1,0 +1,15 @@
+{
+  "name": "para-onde-eu-viajo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SPA para encontrar países compatíveis com a língua e a moeda buscadas",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.3.2"
+  }
+}
