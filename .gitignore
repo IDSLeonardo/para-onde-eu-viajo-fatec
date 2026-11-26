@@ -1,0 +1,24 @@
+# Arquivos locais de apoio (não vão para o repositório da disciplina)
+referencias/
+DIARIO_DESENVOLVIMENTO.md
+GEMINI.md
+.antigravity/
+
+# Dependências e build do Vite
+node_modules/
+dist/
+*.log
+
+# Ambiente local (evita vazar variáveis; subir apenas .env.example)
+.env
+.env.local
+
+# Cache e caminhos locais do Android / Capacitor
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+
+# Arquivos temporários do sistema
+.DS_Store
+Thumbs.db
