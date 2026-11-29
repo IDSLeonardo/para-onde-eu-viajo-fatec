@@ -1,0 +1,31 @@
+.pagina-busca {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.busca__formulario,
+.busca__campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.busca__formulario {
+  gap: 1rem;
+}
+
+.busca__campo input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.busca__botao {
+  align-self: flex-start;
+}
+
+.busca__resultados,
+.busca__vazio {
+  overflow-wrap: anywhere;
+}

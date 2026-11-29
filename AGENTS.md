@@ -6,7 +6,7 @@ Tema 9: "Para onde eu viajo?" — "Que país combina com a língua e a moeda que
 ## Regras que não mudam
 - Proibido React, Vue, jQuery, frameworks de CSS/JS ou dependências novas sem aprovação.
 - Todo `fetch` mora exclusivamente em `src/js/servicos/api.js` (nenhuma tela chama `fetch`).
-- API REST Countries v3.1 sem chave no código; URL base vem do `.env` (`VITE_API_URL`), com fallback público e montagem via `new URL()` + `searchParams`.
+- API Countries.dev sem chave no código; URL base vem do `.env` (`VITE_API_URL`), com fallback público e montagem via `new URL()` + `searchParams`.
 - `api.js` usa `async/await`, `try/catch` e traduz os campos da API para o formato interno do app (as telas nunca veem nomes brutos da API).
 - `src/js/servicos/cache.js` guarda a última resposta com horário para exibição no modo sem internet ("dados de HHhMM").
 - Recurso nativo: Capacitor `Preferences` para persistir Favoritos (nunca usar `androidScheme: "http"`).

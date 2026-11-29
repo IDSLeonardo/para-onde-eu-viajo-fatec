@@ -1,0 +1,33 @@
+.pagina-favoritos {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+.favoritos__cabecalho {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.favoritos__cabecalho h1 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.favoritos__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.favoritos__vazio {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.favoritos__buscar {
+  align-self: flex-start;
+}
