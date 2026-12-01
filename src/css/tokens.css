@@ -1,0 +1,35 @@
+:root {
+  /* Cores de fundos e borda */
+  --cor-fundo: #f4f6f9;
+  --cor-fundo-cartao: #ffffff;
+  --cor-fundo-secundario: #eef2f6;
+  --cor-borda: #dbe2ea;
+
+  /* Cores de texto */
+  --cor-texto-principal: #0f172a;
+  --cor-texto-secundario: #475569;
+  --cor-texto-suave: #64748b;
+
+  /* Cores de destaque */
+  --cor-destaque: #0c5a9e;
+  --cor-destaque-hover: #09467c;
+  --cor-destaque-suave: #e6f0fa;
+
+  /* Cores de estados */
+  --cor-erro: #b91c1c;
+  --cor-erro-fundo: #fee2e2;
+  --cor-aviso: #9a5b00;
+  --cor-aviso-fundo: #fef3c7;
+
+  /* Espaçamento e tamanhos */
+  --espaco-pequeno: 8px;
+  --espaco-medio: 16px;
+  --espaco-grande: 24px;
+  --raio-borda: 10px;
+  --raio-grande: 14px;
+
+  /* Sombra padrão para elementos */
+  --sombra-padrao: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --sombra-app: 0 12px 32px rgba(15, 23, 42, 0.14);
+  --sombra-foco: 0 0 0 3px rgba(12, 90, 158, 0.2);
+}
