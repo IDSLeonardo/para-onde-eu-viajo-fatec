@@ -14,6 +14,16 @@ export class ErroDeEntrada extends Error {
   }
 }
 
+export class ErroDeConexao extends Error {
+  constructor(causa) {
+    super(
+      "Não foi possível conectar à countries.dev. Verifique sua conexão e tente novamente.",
+      { cause: causa },
+    );
+    this.name = "ErroDeConexao";
+  }
+}
+
 export class PaisNaoEncontradoError extends Error {
   constructor(codigo) {
     super(`Não encontramos um país com o código "${codigo}". Confira o código e tente novamente.`);
@@ -39,10 +49,7 @@ async function requisitarJson(caminho, parametros = {}, permitirNaoEncontrado = 
   try {
     resposta = await fetch(url);
   } catch (erro) {
-    throw new Error(
-      "Não foi possível conectar à countries.dev. Verifique sua conexão e tente novamente.",
-      { cause: erro },
-    );
+    throw new ErroDeConexao(erro);
   }
 
   if (resposta.status === 404 && permitirNaoEncontrado) {
