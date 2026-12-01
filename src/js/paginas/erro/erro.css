@@ -1,0 +1,43 @@
+/* ocupa toda a altura livre do #app e centraliza o conteúdo */
+.pagina-erro {
+  flex: 1 1 auto;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+  gap: var(--espaco-medio);
+  padding: var(--espaco-grande) var(--espaco-medio);
+  min-width: 0;
+}
+
+/* círculo atrás do ícone SVG */
+.erro__ilustracao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+  border-radius: 50%;
+  background-color: var(--cor-erro-fundo);
+  color: var(--cor-erro);
+}
+
+/* título da mensagem de erro */
+.erro__titulo {
+  margin: 0;
+  color: var(--cor-texto-principal);
+}
+
+/* descrição exibida na página de erro */
+.erro__mensagem {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* botão de ação exibido na página de erro */
+.erro__botao {
+  margin-top: var(--espaco-pequeno);
+}
