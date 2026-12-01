@@ -1,0 +1,73 @@
+/* Container principal, pagina de inicio */
+.pagina-inicio {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-grande);
+  min-width: 0;
+}
+
+/* Cabeçalho da página de inicio */
+.inicio__cabecalho {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-pequeno);
+  padding: var(--espaco-medio);
+  background-color: var(--cor-destaque-suave);
+  border-radius: var(--raio-grande);
+}
+
+/* Marca, título e subtítulo da página de inicio */
+.inicio__marca {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--cor-destaque);
+}
+
+.inicio__titulo {
+  margin: 0;
+  color: var(--cor-texto-principal);
+}
+
+.inicio__subtitulo {
+  margin: 0;
+  color: var(--cor-texto-secundario);
+}
+
+/* Formulário de filtros da página de inicio */
+.inicio__formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-medio);
+  min-width: 0;
+}
+
+.inicio__campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--cor-texto-principal);
+  min-width: 0;
+}
+
+/* Mensagem de validação */
+.inicio__erro {
+  margin: 0;
+  padding: var(--espaco-pequeno) var(--espaco-medio);
+  border-radius: var(--raio-borda);
+  background-color: var(--cor-erro-fundo);
+  color: var(--cor-erro);
+  font-size: 0.875rem;
+}
+
+.inicio__erro[hidden] {
+  display: none;
+}
+
+/* Botão principal da página de inicio */
+.inicio__botao {
+  align-self: stretch;
+}
