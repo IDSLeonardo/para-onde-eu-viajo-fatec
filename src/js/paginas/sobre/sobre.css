@@ -1,0 +1,70 @@
+/* Pagina Sobre */
+.pagina-sobre {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-medio);
+  min-width: 0;
+}
+
+/* Cabecalho */
+.sobre__cabecalho {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-pequeno);
+}
+
+/* Titulo */
+.sobre__titulo {
+  margin: 0;
+  color: var(--cor-texto-principal);
+}
+
+/* cartão de seção */
+.sobre__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-pequeno);
+  min-width: 0;
+
+  padding: var(--espaco-medio);
+
+  background-color: var(--cor-fundo-secundario);
+
+  border: 1px solid var(--cor-borda);
+
+  border-radius: var(--raio-grande);
+}
+
+/* Subtitulo */
+.sobre__subtitulo {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--cor-texto-principal);
+}
+
+/* evita rolagem horizontal se algum texto ou URL for longo */
+.sobre__texto {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* destaque para o horário salvo em cache */
+.sobre__cache {
+  margin: 0;
+  padding: var(--espaco-pequeno) var(--espaco-medio);
+
+  border-radius: var(--raio-borda);
+
+  background-color: var(--cor-destaque-suave);
+  color: var(--cor-destaque);
+
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Link */
+.sobre__link {
+  align-self: flex-start;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
