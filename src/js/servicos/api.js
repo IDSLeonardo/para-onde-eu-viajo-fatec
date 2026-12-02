@@ -6,6 +6,206 @@ const CAMPOS_CATALOGO =
 
 let catalogoPromise;
 
+const NOMES_IDIOMAS_PT = {
+  ar: "Arabe",
+  be: "Belarusso",
+  bg: "Bulgaro",
+  ca: "Catalao",
+  cs: "Checo",
+  da: "Dinamarques",
+  de: "Alemao",
+  el: "Grego",
+  en: "Ingles",
+  es: "Espanhol",
+  et: "Estoniano",
+  fa: "Persa",
+  fi: "Finlandes",
+  fr: "Frances",
+  he: "Hebraico",
+  hi: "Hindi",
+  hr: "Croata",
+  hu: "Húngaro",
+  hy: "Armenio",
+  id: "Indonesio",
+  is: "Islandes",
+  it: "Italiano",
+  ja: "Japones",
+  ko: "Coreano",
+  lt: "Lituano",
+  lv: "Letao",
+  ms: "Malaio",
+  nl: "Holandes",
+  no: "Noruegues",
+  pl: "Polones",
+  pt: "Português",
+  ro: "Romeno",
+  ru: "Russo",
+  sk: "Eslovaco",
+  sl: "Esloveno",
+  sq: "Albanes",
+  sr: "Servio",
+  sv: "Sueco",
+  th: "Tailandes",
+  tr: "Turco",
+  uk: "Ucraniano",
+  vi: "Vietnamita",
+  zh: "Chines",
+};
+
+const NOMES_MOEDAS_PT = {
+  AED: "Dirham dos Emirados",
+  AFN: "Afegani",
+  ALL: "Lek",
+  AMD: "Dram",
+  ANG: "Florim das Antilhas",
+  AOA: "Kwanza",
+  ARS: "Peso argentino",
+  AUD: "Dólar australiano",
+  AWG: "Florim de Aruba",
+  AZN: "Manat azeri",
+  BAM: "Marco convertível",
+  BBD: "Dólar barbadense",
+  BDT: "Taka",
+  BGN: "Lev",
+  BHD: "Dinar bareinita",
+  BIF: "Franco burundiano",
+  BMD: "Dólar bermudense",
+  BND: "Dólar bruneano",
+  BOB: "Boliviano",
+  BRL: "Real",
+  BSD: "Dólar bahamense",
+  BTN: "Ngultrum",
+  BWP: "Pula",
+  BYN: "Rublo belarusso",
+  BZD: "Dólar belizenho",
+  CAD: "Dólar canadense",
+  CHF: "Franco suíço",
+  CLP: "Peso chileno",
+  CNY: "Yuan",
+  COP: "Peso colombiano",
+  CRC: "Colón costarriquenho",
+  CUP: "Peso cubano",
+  CVE: "Escudo cabo-verdiano",
+  CZK: "Coroa checa",
+  DJF: "Franco djiboutiano",
+  DKK: "Coroa dinamarquesa",
+  DOP: "Peso dominicano",
+  DZD: "Dinar argelino",
+  EGP: "Libra egípcia",
+  ERN: "Nakfa",
+  ETB: "Birr",
+  EUR: "Euro",
+  FJD: "Dólar fijiano",
+  GBP: "Libra esterlina",
+  GEL: "Lari",
+  GHS: "Cedi",
+  GMD: "Dalasi",
+  GNF: "Franco guineense",
+  GTQ: "Quetzal",
+  GYD: "Dólar guianense",
+  HKD: "Dólar de Hong Kong",
+  HNL: "Lempira",
+  HRK: "Kuna",
+  HTG: "Gourde",
+  HUF: "Florim húngaro",
+  IDR: "Rúpia indonésia",
+  ILS: "Novo shekel",
+  INR: "Rúpia indiana",
+  IQD: "Dinar iraquiano",
+  IRR: "Rial iraniano",
+  ISK: "Coroa islandesa",
+  JMD: "Dólar jamaicano",
+  JOD: "Dinar jordaniano",
+  JPY: "Iene",
+  KES: "Xelim queniano",
+  KGS: "Som",
+  KHR: "Riel",
+  KMF: "Franco comorense",
+  KPW: "Won norte-coreano",
+  KRW: "Won sul-coreano",
+  KWD: "Dinar kuwaitiano",
+  KYD: "Dólar das Ilhas Cayman",
+  KZT: "Tenge",
+  LAK: "Kip",
+  LBP: "Libra libanesa",
+  LKR: "Rúpia cingalesa",
+  LRD: "Dólar liberiano",
+  LSL: "Loti",
+  LYD: "Dinar líbio",
+  MAD: "Dirham marroquino",
+  MDL: "Leu moldavo",
+  MGA: "Ariary",
+  MKD: "Dinar macedónio",
+  MMK: "Quiate",
+  MNT: "Tugrik",
+  MOP: "Pataca",
+  MRU: "Ouguiya",
+  MUR: "Rúpia mauriciana",
+  MVR: "Rufiyaa",
+  MWK: "Kwacha malauiano",
+  MXN: "Peso mexicano",
+  MYR: "Ringgit",
+  MZN: "Metical",
+  NAD: "Dólar namibiano",
+  NGN: "Naira",
+  NIO: "Córdoba",
+  NOK: "Coroa norueguesa",
+  NPR: "Rúpia nepalesa",
+  NZD: "Dólar neozelandês",
+  OMR: "Rial omanense",
+  PAB: "Balboa",
+  PEN: "Sol",
+  PGK: "Kina",
+  PHP: "Peso filipino",
+  PKR: "Rúpia paquistanesa",
+  PLN: "Złoty",
+  PYG: "Guarani",
+  QAR: "Rial catariano",
+  RON: "Leu romeno",
+  RSD: "Dinar sérvio",
+  RUB: "Rublo",
+  RWF: "Franco ruandês",
+  SAR: "Rial saudita",
+  SBD: "Dólar das Ilhas Salomão",
+  SCR: "Rúpia seichelense",
+  SDG: "Libra sudanesa",
+  SEK: "Coroa sueca",
+  SGD: "Dólar de Singapura",
+  SLL: "Leone",
+  SOS: "Xelim somali",
+  SRD: "Dólar surinamês",
+  SSP: "Libra sul-sudanesa",
+  STN: "Dobra",
+  SYP: "Libra síria",
+  SZL: "Lilangeni",
+  THB: "Baht",
+  TJS: "Somoni",
+  TMT: "Manat turcomeno",
+  TND: "Dinar tunisino",
+  TOP: "Pa'anga",
+  TRY: "Lira turca",
+  TTD: "Dólar de Trinidad e Tobago",
+  TWD: "Novo dólar taiwanês",
+  TZS: "Xelim tanzaniano",
+  UAH: "Hryvnia",
+  UGX: "Xelim ugandense",
+  USD: "Dólar americano",
+  UYU: "Peso uruguaio",
+  UZS: "Som uzbeque",
+  VES: "Bolívar",
+  VND: "Dong",
+  VUV: "Vatu",
+  WST: "Tala",
+  XAF: "Franco CFA",
+  XCD: "Dólar do Caribe Oriental",
+  XOF: "Franco CFA",
+  XPF: "Franco CFP",
+  YER: "Rial iemenita",
+  ZAR: "Rand",
+  ZMW: "Kwacha zambiano",
+  ZWL: "Dólar zimbabwiano",
+};
+
 export class ErroDeEntrada extends Error {
   constructor(campo, mensagem) {
     super(mensagem);
@@ -138,7 +338,7 @@ function criarErroDeEntrada(campo, entrada, opcoes) {
   const instrucao =
     campo === "idioma"
       ? "Digite o nome do idioma, como Português."
-      : "Digite o nome ou o código da moeda, como Euro ou EUR.";
+      : "Digite o nome ou o código da moeda, como Real ou BRL.";
   const dicaSugestoes = sugestoes.length
     ? ` Talvez você quis dizer: ${sugestoes.join(", ")}?`
     : "";
@@ -165,12 +365,14 @@ function criarCatalogo(paises) {
       const chave = codigo.toLocaleLowerCase();
       const existente = idiomas.get(chave);
       const nome = idioma.nativeName || idioma.name;
+      const nomeEmPortugues = NOMES_IDIOMAS_PT[chave];
       const alternativas = [
         nome,
         idioma.name,
         idioma.nativeName,
         idioma.iso639_1,
         idioma.iso639_2,
+        nomeEmPortugues,
       ].filter(Boolean);
 
       if (!existente) {
@@ -196,11 +398,12 @@ function criarCatalogo(paises) {
 
       const chave = moeda.code.toLocaleUpperCase();
       const existente = moedas.get(chave);
+      const nomeEmPortugues = NOMES_MOEDAS_PT[chave];
       const alternativa = {
         codigo: chave,
-        nome: moeda.name || chave,
+        nome: nomeEmPortugues || moeda.name || chave,
         simbolo: moeda.symbol || "",
-        alternativas: [moeda.code, moeda.name].filter(Boolean),
+        alternativas: [moeda.code, moeda.name, nomeEmPortugues].filter(Boolean),
       };
 
       if (!existente) {
@@ -253,6 +456,18 @@ function resolverOpcao(entrada, opcoes, campo) {
   return correspondencias[0];
 }
 
+export function criarEmojiBandeira(codigoIso2) {
+  const codigo = String(codigoIso2 || "").trim().toUpperCase();
+
+  if (!/^[A-Z]{2}$/.test(codigo)) {
+    return "";
+  }
+
+  return String.fromCodePoint(
+    ...[...codigo].map((letra) => 127397 + letra.codePointAt(0)),
+  );
+}
+
 function traduzirPais(pais) {
   return {
     id: pais.alpha3Code || "",
@@ -265,12 +480,12 @@ function traduzirPais(pais) {
     })),
     moedas: (pais.currencies || []).map((moeda) => ({
       codigo: moeda.code || "",
-      nome: moeda.name || "",
+      nome: NOMES_MOEDAS_PT[moeda.code] || moeda.name || "",
       simbolo: moeda.symbol || "",
     })),
     regiao: pais.region || "",
     populacao: Number.isFinite(pais.population) ? pais.population : null,
-    bandeira: pais.flag || "",
+    bandeira: criarEmojiBandeira(pais.alpha2Code),
   };
 }
 

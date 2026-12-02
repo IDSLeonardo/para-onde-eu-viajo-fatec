@@ -5,6 +5,28 @@
   min-width: 0;
 }
 
+.busca__cabecalho h1 {
+  margin: 0;
+  color: var(--cor-texto-principal);
+}
+
+.busca__cabecalho p,
+.busca__mensagem,
+.busca__ordenacao,
+.busca__pais,
+.busca__capital,
+.busca__moeda,
+.busca__vazio {
+  color: var(--cor-texto-secundario);
+}
+
+.busca__mensagem[role="alert"] {
+  padding: var(--espaco-pequeno) var(--espaco-medio);
+  border-radius: var(--raio-borda);
+  background-color: var(--cor-aviso-fundo);
+  color: var(--cor-aviso);
+}
+
 .busca__formulario,
 .busca__campo {
   display: flex;
@@ -54,8 +76,10 @@
   gap: 0.5rem;
   min-width: 0;
   padding: 1rem;
-  border: 1px solid currentColor;
-  border-radius: 0.75rem;
+  border: 1px solid #dbe2ea;
+  border-radius: var(--raio-borda);
+  background-color: #ffffff;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
   opacity: 0.55;
 }
 
@@ -65,7 +89,7 @@
   display: block;
   flex: 0 0 auto;
   border-radius: 0.25rem;
-  background-color: currentColor;
+  background-color: var(--cor-texto-suave);
   opacity: 0.2;
 }
 
@@ -89,12 +113,19 @@
   gap: 0.5rem;
   min-width: 0;
   padding: 1rem;
-  border: 1px solid currentColor;
-  border-radius: 0.75rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  background-color: var(--cor-fundo-cartao);
+  box-shadow: var(--sombra-padrao);
 }
 
 .busca__bandeira {
+  font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
   font-size: 2rem;
+}
+
+.busca__pais {
+  color: var(--cor-texto-principal);
 }
 
 .busca__pais,

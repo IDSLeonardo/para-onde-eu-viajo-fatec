@@ -1,5 +1,8 @@
 import "./detalhe.css";
-import { buscarPaisPorCodigo } from "../../servicos/api.js";
+import {
+  buscarPaisPorCodigo,
+  criarEmojiBandeira,
+} from "../../servicos/api.js";
 
 function criarCampo(rotulo) {
   const item = document.createElement("div");
@@ -53,7 +56,7 @@ export async function pagina(app, parametros = {}) {
     if (!app.contains(elementoPagina) || window.location.hash !== endereco) return;
 
     titulo.textContent = pais.nome || "Detalhes do país";
-    bandeira.textContent = pais.bandeira || "🏳️";
+    bandeira.textContent = criarEmojiBandeira(pais.codigoIso2) || pais.bandeira || "🏳️";
 
     const campos = [
       ["Código ISO-3", pais.id],
