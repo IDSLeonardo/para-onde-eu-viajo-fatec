@@ -1,3 +1,5 @@
+/* Cria a silhueta visual do estado carregando, seguindo o mesmo tamanho de um cartão de país para a tela não "pular" quando, quando os dados chegarem da API. */
+
 .esqueleto-lista {
   display: flex;
   flex-direction: column;
