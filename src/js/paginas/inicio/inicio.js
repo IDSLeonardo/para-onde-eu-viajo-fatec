@@ -12,11 +12,11 @@ export function pagina(app) {
       <form class="inicio__formulario" novalidate>
         <label class="inicio__campo">
           Língua
-          <input name="idioma" type="text" autocomplete="off" placeholder="Ex.: Português">
+          <input name="idioma" type="text" autocomplete="off" placeholder="Ex.: Português ou Inglês">
         </label>
         <label class="inicio__campo">
           Moeda
-          <input name="moeda" type="text" autocomplete="off" placeholder="Ex.: EUR ou Euro">
+          <input name="moeda" type="text" autocomplete="off" placeholder="Ex.: Euro, Real ou EUR">
         </label>
         <p class="inicio__erro" role="alert" hidden></p>
         <button class="inicio__botao botao--destaque" type="submit">Explorar destinos</button>

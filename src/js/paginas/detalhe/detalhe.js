@@ -1,5 +1,8 @@
 import "./detalhe.css";
-import { buscarPaisPorCodigo } from "../../servicos/api.js";
+import {
+  buscarPaisPorCodigo,
+  criarEmojiBandeira,
+} from "../../servicos/api.js";
 
 function criarCampo(rotulo) {
   const item = document.createElement("div");
@@ -13,6 +16,25 @@ function criarCampo(rotulo) {
 
   item.append(titulo, valor);
   return { item, valor };
+}
+
+function obterUrlGoogleMaps(valor) {
+  if (!valor) return "";
+
+  let url;
+  try {
+    url = new URL(valor);
+  } catch (erro) {
+    if (erro instanceof TypeError) return "";
+    throw erro;
+  }
+
+  const dominioGoogle =
+    url.hostname === "google.com" ||
+    url.hostname.endsWith(".google.com") ||
+    url.hostname === "goo.gl";
+
+  return url.protocol === "https:" && dominioGoogle ? url.href : "";
 }
 
 export async function pagina(app, parametros = {}) {
@@ -53,24 +75,21 @@ export async function pagina(app, parametros = {}) {
     if (!app.contains(elementoPagina) || window.location.hash !== endereco) return;
 
     titulo.textContent = pais.nome || "Detalhes do país";
-    bandeira.textContent = pais.bandeira || "🏳️";
+    bandeira.textContent = criarEmojiBandeira(pais.codigoIso2) || pais.bandeira || "🏳️";
 
     const campos = [
-      ["Código ISO-3", pais.id],
-      ["Código ISO-2", pais.codigoIso2],
-      ["Capital", pais.capital],
-      ["Idiomas", pais.idiomas.map((idioma) => `${idioma.nome} (${idioma.codigo})`).join(", ")],
+      ["Sub-região", pais.subregiao],
+      ["Fusos horários", pais.fusosHorarios.join(", ")],
+      ["Código telefônico internacional (DDI)", pais.codigosTelefonicos
+        .map((codigo) => `+${codigo}`)
+        .join(", ")],
       [
-        "Moedas",
-        pais.moedas
-          .map((moeda) => `${moeda.nome} (${moeda.codigo})${moeda.simbolo ? ` — ${moeda.simbolo}` : ""}`)
-          .join(", "),
+        "Área territorial",
+        pais.area === null
+          ? ""
+          : `${new Intl.NumberFormat("pt-BR").format(pais.area)} km²`,
       ],
-      ["Região", pais.regiao],
-      [
-        "População",
-        pais.populacao === null ? "" : new Intl.NumberFormat("pt-BR").format(pais.populacao),
-      ],
+      ["Gentílico", pais.gentilico],
     ];
 
     const elementos = campos.map(([rotulo, valor]) => {
@@ -79,6 +98,22 @@ export async function pagina(app, parametros = {}) {
       return campo.item;
     });
 
+    const campoMapa = criarCampo("Mapa");
+    const urlMapa = obterUrlGoogleMaps(pais.mapaGoogle);
+    if (urlMapa) {
+      const linkMapa = document.createElement("a");
+      linkMapa.href = urlMapa;
+      linkMapa.target = "_blank";
+      linkMapa.rel = "noopener noreferrer";
+      linkMapa.textContent = "Abrir no Google Maps";
+      campoMapa.valor.replaceChildren(linkMapa);
+    } else {
+      campoMapa.valor.textContent = pais.mapaGoogle
+        ? "Link indisponível"
+        : "Não informado";
+    }
+
+    elementos.push(campoMapa.item);
     dados.replaceChildren(...elementos);
     mensagem.textContent = "";
   } catch (erro) {

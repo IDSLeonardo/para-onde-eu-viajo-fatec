@@ -28,11 +28,12 @@
 
   padding: var(--espaco-medio);
 
-  background-color: var(--cor-fundo-secundario);
+  background-color: var(--cor-fundo-cartao);
 
   border: 1px solid var(--cor-borda);
 
   border-radius: var(--raio-grande);
+  box-shadow: var(--sombra-padrao);
 }
 
 /* Subtitulo */
@@ -46,6 +47,7 @@
 .sobre__texto {
   margin: 0;
   overflow-wrap: anywhere;
+  color: var(--cor-texto-secundario);
 }
 
 /* destaque para o horário salvo em cache */

@@ -3,6 +3,7 @@ import {
   ErroDeConexao,
   ErroDeEntrada,
   buscarPaises,
+  criarEmojiBandeira,
 } from "../../servicos/api.js";
 import {
   obterUltimaBusca,
@@ -11,6 +12,16 @@ import {
 
 function saiuDaTela(endereco, elementoPagina) {
   return window.location.hash !== endereco || !elementoPagina.isConnected;
+}
+
+function obterEmojiBandeira(pais) {
+  const bandeira = String(pais.bandeira || "").trim();
+  if (bandeira && !/^[A-Z]{2}$/.test(bandeira.toUpperCase())) {
+    return bandeira;
+  }
+
+  const codigo = String(pais.codigoIso2 || bandeira || "").trim().toUpperCase();
+  return criarEmojiBandeira(codigo) || "🏳️";
 }
 
 function criarEsqueleto() {
@@ -45,7 +56,7 @@ function criarCardPais(pais) {
   const bandeira = document.createElement("span");
   bandeira.className = "busca__bandeira";
   bandeira.setAttribute("aria-hidden", "true");
-  bandeira.textContent = pais.bandeira || "🏳️";
+  bandeira.textContent = obterEmojiBandeira(pais);
 
   const nome = document.createElement("h3");
   nome.className = "busca__pais";
@@ -98,7 +109,7 @@ function formatarHorario(data) {
   return `${hora}h${minuto}`;
 }
 
-export function pagina(app) {
+export function pagina(app, parametros = {}) {
   app.innerHTML = `
     <section class="pagina-busca" aria-labelledby="busca-titulo">
       <header class="busca__cabecalho">
@@ -113,7 +124,7 @@ export function pagina(app) {
             name="idioma"
             type="text"
             autocomplete="off"
-            placeholder="Ex.: Português"
+            placeholder="Ex.: Português ou Inglês"
           >
         </label>
 
@@ -123,7 +134,7 @@ export function pagina(app) {
             name="moeda"
             type="text"
             autocomplete="off"
-            placeholder="Ex.: EUR ou Euro"
+            placeholder="Ex.: Euro, Real ou EUR"
           >
         </label>
 
@@ -152,6 +163,14 @@ export function pagina(app) {
   const lista = app.querySelector(".busca__lista");
   const elementoPagina = app.querySelector(".pagina-busca");
   let buscaAtual = 0;
+
+  const idiomaInicial = String(parametros.query?.get("idioma") || "").trim();
+  const moedaInicial = String(parametros.query?.get("moeda") || "").trim();
+  const campoIdioma = formulario.elements.namedItem("idioma");
+  const campoMoeda = formulario.elements.namedItem("moeda");
+
+  if (campoIdioma) campoIdioma.value = idiomaInicial;
+  if (campoMoeda) campoMoeda.value = moedaInicial;
 
   formulario.addEventListener("submit", async (evento) => {
     evento.preventDefault();
@@ -263,6 +282,10 @@ export function pagina(app) {
       }
     }
   });
+
+  if (idiomaInicial || moedaInicial) {
+    formulario.requestSubmit();
+  }
 }
 
 export const telaBusca = {

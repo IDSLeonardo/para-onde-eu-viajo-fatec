@@ -19,6 +19,7 @@
 
 .detalhe__bandeira {
   margin: 0;
+  font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
   font-size: 3rem;
   line-height: 1.2;
 }
