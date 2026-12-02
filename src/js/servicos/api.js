@@ -1,6 +1,6 @@
 const API_BASE = import.meta.env?.VITE_API_URL || "https://countries.dev";
 const CAMPOS_PAIS =
-  "name,translations,alpha2Code,alpha3Code,capital,currencies,languages,region,population,flag";
+  "name,translations,alpha2Code,alpha3Code,capital,currencies,languages,subregion,timezones,callingCodes,area,demonym,maps,flag";
 const CAMPOS_CATALOGO =
   "name,translations,alpha2Code,alpha3Code,languages,currencies";
 
@@ -468,6 +468,32 @@ export function criarEmojiBandeira(codigoIso2) {
   );
 }
 
+const SUBREGIOES_PT = {
+  "Australia and New Zealand": "Austrália e Nova Zelândia",
+  Caribbean: "Caribe",
+  "Central America": "América Central",
+  "Central Asia": "Ásia Central",
+  "Eastern Africa": "África Oriental",
+  "Eastern Asia": "Ásia Oriental",
+  "Eastern Europe": "Europa Oriental",
+  "Latin America and the Caribbean": "América Latina e Caribe",
+  Melanesia: "Melanésia",
+  Micronesia: "Micronésia",
+  "Middle Africa": "África Central",
+  "Northern Africa": "África Setentrional",
+  "Northern America": "América do Norte",
+  "Northern Europe": "Europa Setentrional",
+  Polynesia: "Polinésia",
+  "South America": "América do Sul",
+  "South-Eastern Asia": "Sudeste Asiático",
+  "Southern Africa": "África Austral",
+  "Southern Asia": "Ásia Meridional",
+  "Southern Europe": "Europa Meridional",
+  "Western Africa": "África Ocidental",
+  "Western Asia": "Ásia Ocidental",
+  "Western Europe": "Europa Ocidental",
+};
+
 function traduzirPais(pais) {
   return {
     id: pais.alpha3Code || "",
@@ -483,8 +509,12 @@ function traduzirPais(pais) {
       nome: NOMES_MOEDAS_PT[moeda.code] || moeda.name || "",
       simbolo: moeda.symbol || "",
     })),
-    regiao: pais.region || "",
-    populacao: Number.isFinite(pais.population) ? pais.population : null,
+    subregiao: SUBREGIOES_PT[pais.subregion] || pais.subregion || "",
+    fusosHorarios: Array.isArray(pais.timezones) ? pais.timezones : [],
+    codigosTelefonicos: Array.isArray(pais.callingCodes) ? pais.callingCodes : [],
+    area: Number.isFinite(pais.area) ? pais.area : null,
+    gentilico: pais.demonym || "",
+    mapaGoogle: pais.maps?.googleMaps || "",
     bandeira: criarEmojiBandeira(pais.alpha2Code),
   };
 }
