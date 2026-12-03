@@ -6,9 +6,14 @@ import {
   criarEmojiBandeira,
 } from "../../servicos/api.js";
 import {
+  formatarHorario,
   obterUltimaBusca,
   salvarUltimaBusca,
 } from "../../servicos/cache.js";
+import {
+  alternarFavorito,
+  obterFavoritos,
+} from "../../servicos/favoritos.js";
 
 function saiuDaTela(endereco, elementoPagina) {
   return window.location.hash !== endereco || !elementoPagina.isConnected;
@@ -49,7 +54,12 @@ function criarEsqueleto() {
   return lista;
 }
 
-function criarCardPais(pais) {
+function definirEstadoFavorito(botao, favoritado) {
+  botao.setAttribute("aria-pressed", String(favoritado));
+  botao.textContent = favoritado ? "Remover dos favoritos" : "Adicionar aos favoritos";
+}
+
+function criarCardPais(pais, mensagem) {
   const card = document.createElement("article");
   card.className = "busca__card";
 
@@ -82,7 +92,27 @@ function criarCardPais(pais) {
     detalhes.setAttribute("aria-disabled", "true");
   }
 
-  card.append(bandeira, nome, capital, moedas, detalhes);
+  const favorito = document.createElement("button");
+  favorito.className = "busca__favoritar";
+  favorito.type = "button";
+  favorito.dataset.paisId = pais.id;
+  favorito.setAttribute("aria-pressed", "false");
+  favorito.textContent = "Adicionar aos favoritos";
+  favorito.disabled = !pais.id;
+  favorito.addEventListener("click", async () => {
+    favorito.disabled = true;
+    try {
+      const resultado = await alternarFavorito(pais);
+      definirEstadoFavorito(favorito, resultado.favoritado);
+    } catch (erro) {
+      mensagem.textContent = erro.message;
+      mensagem.setAttribute("role", "alert");
+    } finally {
+      favorito.disabled = false;
+    }
+  });
+
+  card.append(bandeira, nome, capital, moedas, detalhes, favorito);
   return card;
 }
 
@@ -92,21 +122,24 @@ function ordenarPaises(paises) {
   );
 }
 
-function mostrarPaises(lista, paises) {
+function mostrarPaises(lista, paises, mensagem) {
   const paisesOrdenados = ordenarPaises(paises);
-  lista.replaceChildren(...paisesOrdenados.map(criarCardPais));
+  lista.replaceChildren(...paisesOrdenados.map((pais) => criarCardPais(pais, mensagem)));
   return paisesOrdenados.length;
 }
 
-function formatarHorario(data) {
-  const partes = new Intl.DateTimeFormat("pt-BR", {
-    hour: "2-digit",
-    minute: "2-digit",
-  }).formatToParts(new Date(data));
-  const hora = partes.find((parte) => parte.type === "hour")?.value;
-  const minuto = partes.find((parte) => parte.type === "minute")?.value;
+async function atualizarEstadoFavoritos(lista, mensagem) {
+  try {
+    const favoritos = await obterFavoritos();
+    const idsFavoritos = new Set(favoritos.map((pais) => pais.id));
 
-  return `${hora}h${minuto}`;
+    for (const botao of lista.querySelectorAll(".busca__favoritar")) {
+      definirEstadoFavorito(botao, idsFavoritos.has(botao.dataset.paisId));
+    }
+  } catch (erro) {
+    mensagem.textContent = `${mensagem.textContent} ${erro.message}`.trim();
+    mensagem.setAttribute("role", "alert");
+  }
 }
 
 export function pagina(app, parametros = {}) {
@@ -201,7 +234,7 @@ export function pagina(app, parametros = {}) {
       const paises = await buscarPaises({ idioma, moeda });
       if (saiuDaTela(endereco, elementoPagina) || numeroBusca !== buscaAtual) return;
 
-      const quantidade = mostrarPaises(lista, paises);
+      const quantidade = mostrarPaises(lista, paises, mensagem);
       mensagem.setAttribute("role", "status");
 
       if (paises.length === 0) {
@@ -216,6 +249,7 @@ export function pagina(app, parametros = {}) {
           ? "1 país encontrado."
           : `${quantidade} países encontrados.`;
       }
+      await atualizarEstadoFavoritos(lista, mensagem);
 
       try {
         salvarUltimaBusca({ idioma, moeda }, paises);
@@ -239,13 +273,14 @@ export function pagina(app, parametros = {}) {
         }
 
         if (ultimaBusca) {
-          const quantidade = mostrarPaises(lista, ultimaBusca.paises);
+          const quantidade = mostrarPaises(lista, ultimaBusca.paises, mensagem);
           mensagem.textContent =
             `Sem internet. Exibindo dados de ${formatarHorario(ultimaBusca.salvoEm)}. ` +
             (quantidade === 1
               ? "1 país encontrado na última busca."
               : `${quantidade} países encontrados na última busca.`);
           mensagem.setAttribute("role", "status");
+          await atualizarEstadoFavoritos(lista, mensagem);
           if (quantidade === 0) {
             const vazio = document.createElement("p");
             vazio.className = "busca__vazio";

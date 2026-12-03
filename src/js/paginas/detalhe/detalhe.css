@@ -29,6 +29,25 @@
   overflow-wrap: anywhere;
 }
 
+.detalhe__favorito {
+  padding: 8px 12px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  background-color: var(--cor-fundo-cartao);
+  color: var(--cor-destaque);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.detalhe__favorito:hover {
+  background-color: var(--cor-destaque-suave);
+}
+
+.detalhe__favorito:focus-visible {
+  outline: none;
+  box-shadow: var(--sombra-foco);
+}
+
 .detalhe__dados {
   display: flex;
   flex-direction: column;
