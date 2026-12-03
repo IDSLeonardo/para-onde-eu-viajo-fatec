@@ -10,10 +10,7 @@ import {
   obterUltimaBusca,
   salvarUltimaBusca,
 } from "../../servicos/cache.js";
-import {
-  alternarFavorito,
-  obterFavoritos,
-} from "../../servicos/favoritos.js";
+import { esqueleto } from "../../componentes/esqueleto/esqueleto.js";
 
 function saiuDaTela(endereco, elementoPagina) {
   return window.location.hash !== endereco || !elementoPagina.isConnected;
@@ -29,37 +26,7 @@ function obterEmojiBandeira(pais) {
   return criarEmojiBandeira(codigo) || "🏳️";
 }
 
-function criarEsqueleto() {
-  const lista = document.createElement("div");
-  lista.className = "busca__esqueletos";
-  lista.setAttribute("aria-hidden", "true");
-
-  for (let indice = 0; indice < 3; indice += 1) {
-    const item = document.createElement("div");
-    item.className = "busca__esqueleto";
-
-    const bandeira = document.createElement("span");
-    bandeira.className = "busca__esqueleto-bandeira";
-
-    const texto = document.createElement("span");
-    texto.className = "busca__esqueleto-texto";
-
-    const linha = document.createElement("span");
-    linha.className = "busca__esqueleto-linha";
-
-    item.append(bandeira, texto, linha);
-    lista.append(item);
-  }
-
-  return lista;
-}
-
-function definirEstadoFavorito(botao, favoritado) {
-  botao.setAttribute("aria-pressed", String(favoritado));
-  botao.textContent = favoritado ? "Remover dos favoritos" : "Adicionar aos favoritos";
-}
-
-function criarCardPais(pais, mensagem) {
+function criarCardPais(pais) {
   const card = document.createElement("article");
   card.className = "busca__card";
 
@@ -71,6 +38,10 @@ function criarCardPais(pais, mensagem) {
   const nome = document.createElement("h3");
   nome.className = "busca__pais";
   nome.textContent = pais.nome;
+
+  const identificacao = document.createElement("div");
+  identificacao.className = "busca__identificacao";
+  identificacao.append(bandeira, nome);
 
   const capital = document.createElement("p");
   capital.className = "busca__capital";
@@ -92,27 +63,7 @@ function criarCardPais(pais, mensagem) {
     detalhes.setAttribute("aria-disabled", "true");
   }
 
-  const favorito = document.createElement("button");
-  favorito.className = "busca__favoritar";
-  favorito.type = "button";
-  favorito.dataset.paisId = pais.id;
-  favorito.setAttribute("aria-pressed", "false");
-  favorito.textContent = "Adicionar aos favoritos";
-  favorito.disabled = !pais.id;
-  favorito.addEventListener("click", async () => {
-    favorito.disabled = true;
-    try {
-      const resultado = await alternarFavorito(pais);
-      definirEstadoFavorito(favorito, resultado.favoritado);
-    } catch (erro) {
-      mensagem.textContent = erro.message;
-      mensagem.setAttribute("role", "alert");
-    } finally {
-      favorito.disabled = false;
-    }
-  });
-
-  card.append(bandeira, nome, capital, moedas, detalhes, favorito);
+  card.append(identificacao, capital, moedas, detalhes);
   return card;
 }
 
@@ -128,25 +79,11 @@ function mostrarPaises(lista, paises, mensagem) {
   return paisesOrdenados.length;
 }
 
-async function atualizarEstadoFavoritos(lista, mensagem) {
-  try {
-    const favoritos = await obterFavoritos();
-    const idsFavoritos = new Set(favoritos.map((pais) => pais.id));
-
-    for (const botao of lista.querySelectorAll(".busca__favoritar")) {
-      definirEstadoFavorito(botao, idsFavoritos.has(botao.dataset.paisId));
-    }
-  } catch (erro) {
-    mensagem.textContent = `${mensagem.textContent} ${erro.message}`.trim();
-    mensagem.setAttribute("role", "alert");
-  }
-}
-
 export function pagina(app, parametros = {}) {
   app.innerHTML = `
     <section class="pagina-busca" aria-labelledby="busca-titulo">
       <header class="busca__cabecalho">
-        <h1 id="busca-titulo">Para onde eu viajo?</h1>
+        <h1 id="busca-titulo">Buscar países</h1>
         <p>Encontre países pela língua e moeda que procura.</p>
       </header>
 
@@ -167,7 +104,7 @@ export function pagina(app, parametros = {}) {
             name="moeda"
             type="text"
             autocomplete="off"
-            placeholder="Ex.: Euro, Real ou EUR"
+            placeholder="Ex.: Euro, Real"
           >
         </label>
 
@@ -227,7 +164,7 @@ export function pagina(app, parametros = {}) {
 
     mensagem.textContent = "Consultando países...";
     mensagem.setAttribute("role", "status");
-    lista.replaceChildren(criarEsqueleto());
+    lista.innerHTML = esqueleto();
     botao.disabled = true;
 
     try {
@@ -249,9 +186,6 @@ export function pagina(app, parametros = {}) {
           ? "1 país encontrado."
           : `${quantidade} países encontrados.`;
       }
-      await atualizarEstadoFavoritos(lista, mensagem);
-      if (saiuDaTela(endereco, elementoPagina) || numeroBusca !== buscaAtual) return;
-
       try {
         salvarUltimaBusca({ idioma, moeda }, paises);
       } catch (erroCache) {

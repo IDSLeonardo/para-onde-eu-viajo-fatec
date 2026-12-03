@@ -44,7 +44,7 @@
 }
 
 .busca__botao {
-  align-self: flex-start;
+  align-self: stretch;
 }
 
 .busca__resultados,
@@ -64,49 +64,6 @@
   min-width: 0;
 }
 
-.busca__esqueletos {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.busca__esqueleto {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  min-width: 0;
-  padding: 1rem;
-  border: 1px solid #dbe2ea;
-  border-radius: var(--raio-borda);
-  background-color: #ffffff;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
-  opacity: 0.55;
-}
-
-.busca__esqueleto-bandeira,
-.busca__esqueleto-texto,
-.busca__esqueleto-linha {
-  display: block;
-  flex: 0 0 auto;
-  border-radius: 0.25rem;
-  background-color: var(--cor-texto-suave);
-  opacity: 0.2;
-}
-
-.busca__esqueleto-bandeira {
-  flex: 0 0 2rem;
-}
-
-.busca__esqueleto-texto {
-  flex: 0 0 1.25rem;
-  max-width: 65%;
-}
-
-.busca__esqueleto-linha {
-  flex: 0 0 1rem;
-  max-width: 85%;
-}
-
 .busca__card {
   display: flex;
   flex-direction: column;
@@ -119,13 +76,22 @@
   box-shadow: var(--sombra-padrao);
 }
 
+.busca__identificacao {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-medio);
+  min-width: 0;
+}
+
 .busca__bandeira {
+  flex: 0 0 auto;
   font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
   font-size: 2rem;
 }
 
 .busca__pais {
   color: var(--cor-texto-principal);
+  min-width: 0;
 }
 
 .busca__pais,
@@ -136,9 +102,7 @@
   overflow-wrap: anywhere;
 }
 
-.busca__detalhes,
-.busca__tentar,
-.busca__favoritar {
+.busca__detalhes {
   align-self: flex-start;
 }
 
@@ -162,5 +126,6 @@
 }
 
 .busca__tentar {
+  align-self: stretch;
   margin-top: 0.5rem;
 }

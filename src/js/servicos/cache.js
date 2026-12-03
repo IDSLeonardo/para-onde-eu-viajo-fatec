@@ -106,6 +106,35 @@ export function salvarUltimaBusca(filtros, paises) {
   }
 }
 
+export function obterHorarioUltimaBusca() {
+  let conteudo;
+
+  try {
+    conteudo = localStorage.getItem(CHAVE_ULTIMA_BUSCA);
+  } catch (erro) {
+    throw new Error("Não foi possível acessar a busca salva neste dispositivo.", {
+      cause: erro,
+    });
+  }
+
+  if (!conteudo) return null;
+
+  let registro;
+  try {
+    registro = JSON.parse(conteudo);
+  } catch (erro) {
+    throw new Error("A busca salva está corrompida e não pode ser exibida.", {
+      cause: erro,
+    });
+  }
+
+  if (!validarRegistro(registro)) {
+    throw new Error("A busca salva está incompleta e não pode ser exibida.");
+  }
+
+  return registro.salvoEm;
+}
+
 export function obterUltimaBusca(filtros) {
   let conteudo;
 

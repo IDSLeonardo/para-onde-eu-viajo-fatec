@@ -247,7 +247,7 @@ async function requisitarJson(caminho, parametros = {}, permitirNaoEncontrado = 
   let resposta;
 
   try {
-    resposta = await fetch(url);
+    resposta = await fetch(url, { cache: "no-store" });
   } catch (erro) {
     throw new ErroDeConexao(erro);
   }
