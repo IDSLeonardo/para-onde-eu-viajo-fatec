@@ -106,6 +106,25 @@
   align-self: flex-start;
 }
 
+.busca__favoritar {
+  padding: 8px 12px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  background-color: var(--cor-fundo-cartao);
+  color: var(--cor-destaque);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.busca__favoritar:hover {
+  background-color: var(--cor-destaque-suave);
+}
+
+.busca__favoritar:focus-visible {
+  outline: none;
+  box-shadow: var(--sombra-foco);
+}
+
 .busca__tentar {
   align-self: stretch;
   margin-top: 0.5rem;

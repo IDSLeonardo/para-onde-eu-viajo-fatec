@@ -73,9 +73,9 @@ function ordenarPaises(paises) {
   );
 }
 
-function mostrarPaises(lista, paises) {
+function mostrarPaises(lista, paises, mensagem) {
   const paisesOrdenados = ordenarPaises(paises);
-  lista.replaceChildren(...paisesOrdenados.map(criarCardPais));
+  lista.replaceChildren(...paisesOrdenados.map((pais) => criarCardPais(pais, mensagem)));
   return paisesOrdenados.length;
 }
 
@@ -171,7 +171,7 @@ export function pagina(app, parametros = {}) {
       const paises = await buscarPaises({ idioma, moeda });
       if (saiuDaTela(endereco, elementoPagina) || numeroBusca !== buscaAtual) return;
 
-      const quantidade = mostrarPaises(lista, paises);
+      const quantidade = mostrarPaises(lista, paises, mensagem);
       mensagem.setAttribute("role", "status");
 
       if (paises.length === 0) {
@@ -208,13 +208,15 @@ export function pagina(app, parametros = {}) {
         }
 
         if (ultimaBusca) {
-          const quantidade = mostrarPaises(lista, ultimaBusca.paises);
+          const quantidade = mostrarPaises(lista, ultimaBusca.paises, mensagem);
           mensagem.textContent =
             `Sem internet. Exibindo dados de ${formatarHorario(ultimaBusca.salvoEm)}. ` +
             (quantidade === 1
               ? "1 país encontrado na última busca."
               : `${quantidade} países encontrados na última busca.`);
           mensagem.setAttribute("role", "status");
+          await atualizarEstadoFavoritos(lista, mensagem);
+          if (saiuDaTela(endereco, elementoPagina) || numeroBusca !== buscaAtual) return;
           if (quantidade === 0) {
             const vazio = document.createElement("p");
             vazio.className = "busca__vazio";
