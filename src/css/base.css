@@ -40,6 +40,8 @@ body {
   padding-top: max(var(--espaco-medio), env(safe-area-inset-top, 0px));
   overflow-y: auto;
   overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--cor-borda) transparent;
 }
 
 /* Mantém o menu visível e respeita a área do celular. */
