@@ -1,6 +1,8 @@
 const API_BASE = import.meta.env?.VITE_API_URL || "https://countries.dev";
 const CAMPOS_PAIS =
-  "name,translations,alpha2Code,alpha3Code,capital,currencies,languages,subregion,timezones,callingCodes,area,demonym,maps,flag";
+  "name,translations,alpha2Code,alpha3Code,capital,currencies,languages,flag";
+const CAMPOS_DETALHE =
+  `${CAMPOS_PAIS},subregion,timezones,callingCodes,area,demonym,maps`;
 const CAMPOS_CATALOGO =
   "name,translations,alpha2Code,alpha3Code,languages,currencies";
 
@@ -246,8 +248,12 @@ async function requisitarJson(caminho, parametros = {}, permitirNaoEncontrado = 
   const url = criarUrl(caminho, parametros);
   let resposta;
 
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
+    throw new ErroDeConexao();
+  }
+
   try {
-    resposta = await fetch(url, { cache: "no-store" });
+    resposta = await fetch(url);
   } catch (erro) {
     throw new ErroDeConexao(erro);
   }
@@ -586,7 +592,7 @@ export async function buscarPaisPorCodigo(codigo) {
 
   const resposta = await requisitarJson(
     `alpha/${encodeURIComponent(codigoNormalizado)}`,
-    { fields: CAMPOS_PAIS },
+    { fields: CAMPOS_DETALHE },
     true,
   );
 

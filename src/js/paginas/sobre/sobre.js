@@ -1,4 +1,5 @@
 import "./sobre.css";
+import { obterHorarioUltimaBusca } from "../../servicos/cache.js";
 
 // Converte o horário da última atualização em cache para uma mensagem.
 function obterTextoAtualizacao(salvoEm) {
@@ -17,9 +18,6 @@ function obterTextoAtualizacao(salvoEm) {
 
 // Renderiza o conteúdo da tela Sobre dentro do elemento principal da aplicação.
 export function pagina(app) {
-  // Define a mensagem exibida sobre a última consulta armazenada em cache.
-  const textoCache = obterTextoAtualizacao(null);
-
   // Monta a estrutura da página com cabeçalho e lista agrupada.
   app.innerHTML = `
     <section class="pagina-sobre" aria-labelledby="sobre-titulo">
@@ -94,7 +92,13 @@ export function pagina(app) {
     </section>
   `;
 
-  app.querySelector(".sobre__cache").textContent = textoCache;
+  const cache = app.querySelector(".sobre__cache");
+  try {
+    cache.textContent = obterTextoAtualizacao(obterHorarioUltimaBusca());
+  } catch (erro) {
+    cache.textContent = erro.message;
+    cache.setAttribute("role", "alert");
+  }
 }
 
 export const telaSobre = {
