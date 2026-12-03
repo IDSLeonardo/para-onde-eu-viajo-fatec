@@ -105,5 +105,5 @@
 }
 
 .favoritos__buscar {
-  align-self: flex-start;
+  align-self: stretch;
 }
