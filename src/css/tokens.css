@@ -1,5 +1,5 @@
 :root {
-  /* Cores de fundos e borda */
+  /* Cores de fundos e bordas */
   --cor-fundo: #eae3d5;
   --cor-fundo-cartao: #fcf9f3;
   --cor-fundo-secundario: #f3ece0;
@@ -23,6 +23,7 @@
   --cor-aviso: #8a5300;
   --cor-aviso-fundo: #f8ead1;
 
+  /* Tipografia */
   --fonte-titulo: "Fraunces", Georgia, "Times New Roman", serif;
   --fonte-corpo:
     "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto,
