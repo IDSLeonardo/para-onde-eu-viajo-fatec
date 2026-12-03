@@ -1,4 +1,4 @@
-package br.com.grupo4.paraondeviajo;
+package com.rotamundo.app;
 
 import com.getcapacitor.BridgeActivity;
 
