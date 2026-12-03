@@ -23,12 +23,12 @@ export function pagina(app) {
           Rota Mundo
         </span>
         <h1 class="inicio__titulo" id="inicio-titulo">Para onde eu viajo?</h1>
-        <p class="inicio__subtitulo">Que país combina com a língua e a moeda que eu procuro?</p>
+        <p class="inicio__subtitulo">Que país combina com o idioma e a moeda que eu procuro?</p>
       </header>
 
       <form class="inicio__formulario" novalidate>
         <label class="inicio__campo">
-          Língua
+          Idioma
           <input name="idioma" type="text" autocomplete="off" placeholder="Ex.: Português ou Inglês">
         </label>
         <label class="inicio__campo">
@@ -76,7 +76,7 @@ export function pagina(app) {
     const moeda = String(dados.get("moeda") || "").trim();
 
     if (!idioma && !moeda) {
-      erro.textContent = "Informe pelo menos a língua ou a moeda para buscar.";
+      erro.textContent = "Informe pelo menos o idioma ou a moeda para buscar.";
       erro.hidden = false;
       return;
     }
