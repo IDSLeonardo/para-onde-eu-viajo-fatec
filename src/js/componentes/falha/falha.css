@@ -1,4 +1,4 @@
-/* Estiliza o cartão de erro com botão "Tentar de novo", exibido quando uma chamada de API falha ou falta conexão com a internet. */
+/* Cartão de erro com botão "Tentar de novo", exibido quando uma chamada de API falha ou falta conexão. */
 
 /* Cartão de falha */
 .falha {
@@ -7,40 +7,45 @@
   align-items: center;
   text-align: center;
 
-  gap: var(--espaco-medio);
+  gap: 12px;
   padding: var(--espaco-grande) var(--espaco-medio);
   min-width: 0;
 
   border: 1px solid var(--cor-borda);
   border-radius: var(--raio-grande);
-
   background-color: var(--cor-fundo-secundario);
+  box-shadow: var(--sombra-padrao);
 }
 
-/* Ícone circular */
+/* Ícone circular de alerta */
 .falha__icone {
   display: flex;
   align-items: center;
   justify-content: center;
 
   padding: 16px;
+  border: 1px solid var(--cor-borda);
   border-radius: 50%;
   background-color: var(--cor-erro-fundo);
   color: var(--cor-erro);
 }
 
-/* Título, mensagem de erro e botão */
+/* Título do cartão de falha */
 .falha__titulo {
   margin: 0;
-  font-size: 1.125rem;
+  font-size: 1.25rem;
   color: var(--cor-texto-principal);
 }
 
+/* Texto explicativo do problema */
 .falha__texto {
   margin: 0;
+  max-width: 30ch;
   overflow-wrap: anywhere;
 }
 
+/* Botão para tentar a ação novamente */
 .falha__botao {
   margin-top: var(--espaco-pequeno);
+  align-self: stretch;
 }

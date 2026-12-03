@@ -1,4 +1,4 @@
-/* Pagina Sobre */
+/* Página Sobre */
 .pagina-sobre {
   display: flex;
   flex-direction: column;
@@ -6,67 +6,119 @@
   min-width: 0;
 }
 
-/* Cabecalho */
+/* Cabeçalho */
 .sobre__cabecalho {
   display: flex;
   flex-direction: column;
   gap: var(--espaco-pequeno);
 }
 
-/* Titulo */
+/* Título */
 .sobre__titulo {
   margin: 0;
   color: var(--cor-texto-principal);
 }
 
-/* cartão de seção */
-.sobre__card {
+/* Cartão agrupado com todas as seções */
+.sobre__lista {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-pequeno);
   min-width: 0;
-
-  padding: var(--espaco-medio);
-
   background-color: var(--cor-fundo-cartao);
-
   border: 1px solid var(--cor-borda);
-
   border-radius: var(--raio-grande);
   box-shadow: var(--sombra-padrao);
 }
 
-/* Subtitulo */
+/* Seção editorial com divisória inferior */
+.sobre__card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: var(--espaco-medio);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.sobre__card:last-child {
+  border-bottom: none;
+}
+
+/* Alinha o ícone quadrado ao subtítulo de cada seção */
+.sobre__secao-topo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sobre__icone {
+  flex: 0 0 32px;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: 1px solid var(--cor-borda);
+  background-color: var(--cor-destaque-suave);
+  color: var(--cor-destaque);
+}
+
+/* Subtítulo */
 .sobre__subtitulo {
   margin: 0;
-  font-size: 1rem;
+  font-size: 1.0625rem;
   color: var(--cor-texto-principal);
 }
 
-/* evita rolagem horizontal se algum texto ou URL for longo */
+/* Evita rolagem horizontal se algum texto ou URL for longo */
 .sobre__texto {
   margin: 0;
   overflow-wrap: anywhere;
   color: var(--cor-texto-secundario);
 }
 
-/* destaque para o horário salvo em cache */
+/* Destaque informativo para o horário salvo em cache */
 .sobre__cache {
   margin: 0;
-  padding: var(--espaco-pequeno) var(--espaco-medio);
-
+  padding: 10px 14px;
+  border: 1px solid var(--cor-borda);
   border-radius: var(--raio-borda);
-
-  background-color: var(--cor-destaque-suave);
-  color: var(--cor-destaque);
-
-  font-size: 0.875rem;
+  background-color: var(--cor-oceano-suave);
+  color: var(--cor-oceano);
+  font-family: var(--fonte-mono);
+  font-size: 0.8125rem;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
-/* Link */
+/* Link externo com área confortável para toque */
 .sobre__link {
-  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  gap: var(--espaco-pequeno);
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  background-color: var(--cor-destaque-suave);
+  color: var(--cor-destaque);
+  font-size: 0.875rem;
   font-weight: 600;
+  text-decoration: none;
   overflow-wrap: anywhere;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.1s ease;
+}
+
+.sobre__link:hover {
+  border-color: var(--cor-destaque);
+}
+
+.sobre__link:active {
+  transform: scale(0.985);
 }

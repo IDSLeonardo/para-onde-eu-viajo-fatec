@@ -1,25 +1,34 @@
 :root {
-  /* Cores de fundos e borda */
-  --cor-fundo: #f4f6f9;
-  --cor-fundo-cartao: #ffffff;
-  --cor-fundo-secundario: #eef2f6;
-  --cor-borda: #dbe2ea;
+  /* Cores de fundos e bordas */
+  --cor-fundo: #f6f1e7;
+  --cor-fundo-cartao: #fffdf9;
+  --cor-fundo-secundario: #efe8da;
+  --cor-borda: #ddd3c2;
 
   /* Cores de texto */
-  --cor-texto-principal: #0f172a;
-  --cor-texto-secundario: #475569;
-  --cor-texto-suave: #64748b;
+  --cor-texto-principal: #16212b;
+  --cor-texto-secundario: #4a5662;
+  --cor-texto-suave: #5e6873;
 
   /* Cores de destaque */
-  --cor-destaque: #0c5a9e;
-  --cor-destaque-hover: #09467c;
-  --cor-destaque-suave: #e6f0fa;
+  --cor-destaque: #a8401f;
+  --cor-destaque-hover: #873116;
+  --cor-destaque-suave: #f9ece6;
+  --cor-oceano: #1b4d5c;
+  --cor-oceano-suave: #e4eef0;
 
   /* Cores de estados */
-  --cor-erro: #b91c1c;
-  --cor-erro-fundo: #fee2e2;
-  --cor-aviso: #9a5b00;
-  --cor-aviso-fundo: #fef3c7;
+  --cor-erro: #a62626;
+  --cor-erro-fundo: #fbe8e8;
+  --cor-aviso: #8a5300;
+  --cor-aviso-fundo: #f8ead1;
+
+  /* Tipografia */
+  --fonte-titulo: "Fraunces", Georgia, "Times New Roman", serif;
+  --fonte-corpo:
+    "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto,
+    sans-serif;
+  --fonte-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
 
   /* Espaçamento e tamanhos */
   --espaco-pequeno: 8px;
@@ -29,7 +38,7 @@
   --raio-grande: 14px;
 
   /* Sombra padrão para elementos */
-  --sombra-padrao: 0 2px 8px rgba(15, 23, 42, 0.06);
-  --sombra-app: 0 12px 32px rgba(15, 23, 42, 0.14);
-  --sombra-foco: 0 0 0 3px rgba(12, 90, 158, 0.2);
+  --sombra-padrao: 0 1px 3px rgba(22, 33, 43, 0.06);
+  --sombra-app: 0 14px 34px rgba(22, 33, 43, 0.16);
+  --sombra-foco: 0 0 0 3px rgba(168, 64, 31, 0.24);
 }
