@@ -41,7 +41,7 @@ export function pagina(app) {
           target="_blank"
           rel="noopener noreferrer"
         >
-          https://countries.dev
+          Acessar Countries.dev
         </a>
       </article>
 
