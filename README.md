@@ -8,17 +8,16 @@ Aplicativo web e mobile (SPA + Capacitor Android) desenvolvido na disciplina **P
 
 ## Visão Geral
 
-O **Rota Mundo** ajuda o usuário a descobrir países compatíveis com o idioma e/ou a moeda desejados, consultar detalhes geográficos e de viagem de cada destino e acessar a última busca realizada mesmo sem conexão com a internet.
+O **Rota Mundo** ajuda o usuário a descobrir países compatíveis com o idioma e/ou a moeda desejados, consultar detalhes geográficos e de viagem de cada destino, salvar países favoritos no aparelho e acessar consultas recentes mesmo sem conexão com a internet.
 
 ### Principais recursos implementados
 - **Filtros por idioma e moeda:** busca por idioma, moeda ou combinação de ambos, além de atalhos rápidos com combinações populares na tela inicial.
 - **Reconhecimento flexível e sugestões:** aceita nomes em português, inglês, idioma nativo e códigos (como `pt`, `BRL`, `EUR`), sugerindo opções próximas caso haja erro de digitação.
 - **Ficha completa do país:** exibição de bandeira, sub-região, fusos horários, DDI, área territorial (`km²`), gentílico e link para abrir a localização no Google Maps.
+- **Favoritos salvos no dispositivo:** permite adicionar ou remover países favoritos diretamente na ficha do país e gerenciar a lista salva na tela de Favoritos, com persistência nativa no aparelho via Capacitor Preferences.
 - **Feedback visual em todas as situações:** animação de carregamento, aviso quando não há resultados e mensagens claras de erro com botão **"Tentar de novo"**.
-- **Modo sem internet (cache):** guarda a última busca realizada e exibe os resultados salvos com o horário da coleta caso falte conexão.
+- **Modo sem internet (cache):** guarda a última busca realizada e as últimas fichas de países abertas (até 20 destinos) para exibição offline com indicação do horário da coleta.
 - **Navegação por links diretos:** permite abrir e recarregar a ficha de um país diretamente pelo endereço (`#/detalhe/:id`), além de redirecionar rotas inválidas para uma tela de aviso.
-
-> **Status atual:** a tela **Favoritos** (`#/favoritos`) e a exibição automática do horário do cache na tela **Sobre** (`#/sobre`) ainda estão em integração. A configuração Android também utiliza atualmente um nome temporário de aplicativo.
 
 ---
 
@@ -40,9 +39,9 @@ A navegação do aplicativo funciona por rotas de página única (`#/...`), exib
 | :--- | :--- | :---: | :--- |
 | `#/` | **Início** | Sim | Apresenta a pergunta do app, o formulário de filtros (idioma e moeda) e atalhos com combinações populares que levam à busca. |
 | `#/buscar` | **Buscar** | Sim | Consulta os países compatíveis na API `Countries.dev`, ordena os resultados em ordem alfabética e exibe os resultados salvos em cache quando não há internet. |
-| `#/detalhe/:id` | **Detalhe** | Não | Exibe a ficha completa do país escolhido (sub-região, fusos horários, DDI, área, gentílico e link para o Google Maps), funcionando mesmo ao recarregar a página. |
-| `#/favoritos` | **Favoritos** | Sim | Espaço reservado para os países salvos pelo usuário *(atualmente exibe o estado vazio com atalho para buscar países)*. |
-| `#/sobre` | **Sobre** | Sim | Informa a fonte dos dados (`Countries.dev`), o funcionamento do modo offline e as tecnologias usadas. |
+| `#/detalhe/:id` | **Detalhe** | Não | Exibe a ficha completa do país escolhido (sub-região, fusos horários, DDI, área, gentílico e link para o Google Maps), permite favoritar e funciona com cache offline e ao recarregar a página. |
+| `#/favoritos` | **Favoritos** | Sim | Lista os países favoritados pelo usuário e salvos no aparelho via Capacitor Preferences, permitindo abrir detalhes ou remover itens. |
+| `#/sobre` | **Sobre** | Sim | Informa a fonte dos dados (`Countries.dev`), o horário da última busca salva em cache, o funcionamento do modo offline e as tecnologias usadas. |
 | `#/erro` | **Rota inexistente** | Não | Tela de aviso exibida quando um endereço não existe ou está incompleto, com botão para voltar ao Início (`#/`). |
 
 ---
@@ -65,7 +64,8 @@ para-onde-eu-viajo-fatec/
 │       │   └── rotas.js            # Lista centralizada das 6 telas do app
 │       ├── servicos/
 │       │   ├── api.js              # Comunicação e tradução dos dados da API
-│       │   └── cache.js            # Armazenamento da última busca (modo offline)
+│       │   ├── cache.js            # Armazenamento da última busca e detalhes (modo offline)
+│       │   └── favoritos.js        # Persistência dos países favoritos no dispositivo
 │       ├── componentes/
 │       │   ├── esqueleto/          # Indicador visual de carregamento
 │       │   └── falha/              # Mensagem de erro e botão "Tentar de novo"
@@ -88,10 +88,11 @@ para-onde-eu-viajo-fatec/
 
 ---
 
-## Dados da API e Modo Offline
+## Dados da API, Modo Offline e Favoritos
 
 - **Fonte de dados (`Countries.dev`):** toda a comunicação com a API fica centralizada em `src/js/servicos/api.js`, sem uso de chave de acesso. Quando o usuário preenche idioma e moeda ao mesmo tempo, o app consulta ambos e exibe apenas os países que atendem aos dois critérios. Antes de aparecer na interface, os dados recebidos são convertidos para o padrão em português usado pelas telas.
-- **Modo sem internet:** `src/js/servicos/cache.js` salva localmente a última busca realizada com sucesso. Se o aparelho ficar sem conexão e o usuário repetir a pesquisa, o app exibe os resultados guardados junto com o horário em que foram salvos (por exemplo, `Sem internet. Exibindo dados de 14h32.`).
+- **Modo sem internet:** `src/js/servicos/cache.js` salva localmente a última busca realizada com sucesso e as últimas fichas de países consultadas (até 20 registros). Se o aparelho ficar sem conexão, o app exibe os dados guardados junto com o horário em que foram salvos (por exemplo, `Sem internet. Exibindo dados de 14h32.`).
+- **Favoritos no dispositivo:** `src/js/servicos/favoritos.js` utiliza o plugin nativo **Capacitor Preferences** para guardar e remover os países favoritados pelo usuário diretamente no armazenamento do aparelho.
 
 ---
 
@@ -103,7 +104,7 @@ para-onde-eu-viajo-fatec/
 
 ### 1. Clonar e instalar dependências
 ```bash
-git clone <url-do-repositorio>
+git clone https://github.com/IDSLeonardo/para-onde-eu-viajo-fatec.git
 cd para-onde-eu-viajo-fatec
 npm install
 ```
