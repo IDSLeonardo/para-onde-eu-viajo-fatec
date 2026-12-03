@@ -15,12 +15,13 @@ export function pagina(app) {
           stroke-linecap="round"
           stroke-linejoin="round"
         >
-          <circle cx="12" cy="12" r="10"></circle>
-          <line x1="12" y1="8" x2="12" y2="12"></line>
-          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon>
+          <line x1="9" y1="3" x2="9" y2="18"></line>
+          <line x1="15" y1="6" x2="15" y2="21"></line>
         </svg>
       </div>
 
+      <span class="erro__tag">Fora da rota</span>
       <h1 class="erro__titulo" id="erro-titulo">Página não encontrada</h1>
       <p class="erro__mensagem">
         O endereço acessado não existe no Rota Mundo ou está incompleto.
@@ -33,6 +34,7 @@ export function pagina(app) {
   `;
 }
 
+// Define as informações da página de erro.
 export const telaErro = {
   url: "#/erro",
   label: "",

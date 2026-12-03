@@ -1,4 +1,4 @@
-/* ocupa toda a altura livre do #app e centraliza o conteúdo */
+/* Ocupa toda a altura livre do #app e centraliza o conteúdo */
 .pagina-erro {
   flex: 1 1 auto;
 
@@ -8,36 +8,52 @@
   align-items: center;
 
   text-align: center;
-  gap: var(--espaco-medio);
+  gap: 12px;
   padding: var(--espaco-grande) var(--espaco-medio);
   min-width: 0;
 }
 
-/* círculo atrás do ícone SVG */
+/* Moldura circular da ilustração da mensagem de erro */
 .erro__ilustracao {
   display: flex;
   align-items: center;
   justify-content: center;
 
   padding: 20px;
+  border: 1px solid var(--cor-borda);
   border-radius: 50%;
-  background-color: var(--cor-erro-fundo);
-  color: var(--cor-erro);
+  background-color: var(--cor-oceano-suave);
+  color: var(--cor-oceano);
 }
 
-/* título da mensagem de erro */
+/* Selo de rota fora do mapa */
+.erro__tag {
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--cor-borda);
+  background-color: var(--cor-fundo-secundario);
+  color: var(--cor-texto-secundario);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Título da mensagem de erro */
 .erro__titulo {
   margin: 0;
   color: var(--cor-texto-principal);
 }
 
-/* descrição exibida na página de erro */
+/* Descrição exibida na página de erro */
 .erro__mensagem {
   margin: 0;
+  max-width: 30ch;
   overflow-wrap: anywhere;
 }
 
-/* botão de ação exibido na página de erro */
+/* Botão de ação exibido na página de erro */
 .erro__botao {
   margin-top: var(--espaco-pequeno);
+  align-self: stretch;
 }
