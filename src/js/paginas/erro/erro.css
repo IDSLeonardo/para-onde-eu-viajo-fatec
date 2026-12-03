@@ -1,16 +1,26 @@
 /* Ocupa toda a altura livre do #app e centraliza o conteúdo */
 .pagina-erro {
   flex: 1 1 auto;
-
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: center;
+  align-items: stretch;
+  min-width: 0;
+}
 
+/* Cartão elevado da mensagem de rota inexistente */
+.erro__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
   gap: 12px;
-  padding: var(--espaco-grande) var(--espaco-medio);
   min-width: 0;
+  padding: var(--espaco-grande) var(--espaco-medio);
+  background-color: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-grande);
+  box-shadow: var(--sombra-padrao);
 }
 
 /* Moldura circular da ilustração da mensagem de erro */
@@ -18,25 +28,21 @@
   display: flex;
   align-items: center;
   justify-content: center;
-
-  padding: 20px;
+  padding: 18px;
   border: 1px solid var(--cor-borda);
   border-radius: 50%;
-  background-color: var(--cor-oceano-suave);
-  color: var(--cor-oceano);
+  background-color: var(--cor-destaque-suave);
+  color: var(--cor-destaque);
 }
 
 /* Selo de rota fora do mapa */
 .erro__tag {
-  padding: 4px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--cor-borda);
-  background-color: var(--cor-fundo-secundario);
-  color: var(--cor-texto-secundario);
+  font-family: var(--fonte-mono);
   font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+  color: var(--cor-destaque);
 }
 
 /* Título da mensagem de erro */
