@@ -17,11 +17,81 @@
   color: var(--cor-texto-principal);
 }
 
+.favoritos__aviso {
+  margin: 0;
+  color: var(--cor-texto-secundario);
+}
+
 .favoritos__lista {
   display: flex;
   flex-direction: column;
   gap: 1rem;
   min-width: 0;
+}
+
+.favoritos__mensagem {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.favoritos__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-pequeno);
+  min-width: 0;
+  padding: var(--espaco-medio);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  background-color: var(--cor-fundo-cartao);
+  box-shadow: var(--sombra-padrao);
+}
+
+.favoritos__bandeira {
+  font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+  font-size: 2rem;
+}
+
+.favoritos__nome,
+.favoritos__texto {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.favoritos__nome {
+  color: var(--cor-texto-principal);
+  font-size: 1.125rem;
+}
+
+.favoritos__texto {
+  color: var(--cor-texto-secundario);
+}
+
+.favoritos__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-medio);
+  margin-top: var(--espaco-pequeno);
+}
+
+.favoritos__remover {
+  align-self: flex-start;
+  padding: 8px 12px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  background-color: var(--cor-fundo-cartao);
+  color: var(--cor-destaque);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.favoritos__remover:hover {
+  background-color: var(--cor-destaque-suave);
+}
+
+.favoritos__remover:focus-visible {
+  outline: none;
+  box-shadow: var(--sombra-foco);
 }
 
 .favoritos__vazio {
