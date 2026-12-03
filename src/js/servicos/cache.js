@@ -1,5 +1,6 @@
 const CHAVE_ULTIMA_BUSCA = "para-onde-eu-viajo:ultima-busca";
 const CHAVE_DETALHE = "para-onde-eu-viajo:detalhe:";
+const MAX_DETALHES_SALVOS = 20;
 
 function normalizarFiltro(valor) {
   return String(valor || "")
@@ -9,12 +10,59 @@ function normalizarFiltro(valor) {
     .toLocaleLowerCase();
 }
 
-function validarRegistro(registro) {
+function ehObjeto(registro) {
   return (
     registro &&
     typeof registro === "object" &&
+    !Array.isArray(registro)
+  );
+}
+
+function validarRegistro(registro) {
+  return (
+    ehObjeto(registro) &&
     typeof registro.salvoEm === "string" &&
     !Number.isNaN(Date.parse(registro.salvoEm))
+  );
+}
+
+function validarMoedas(moedas) {
+  return (
+    Array.isArray(moedas) &&
+    moedas.every(
+      (moeda) =>
+        ehObjeto(moeda) &&
+        typeof moeda.nome === "string" &&
+        typeof moeda.codigo === "string",
+    )
+  );
+}
+
+function validarPaisBusca(pais) {
+  return (
+    ehObjeto(pais) &&
+    typeof pais.id === "string" &&
+    Boolean(pais.id.trim()) &&
+    typeof pais.nome === "string" &&
+    Boolean(pais.nome.trim()) &&
+    typeof pais.bandeira === "string" &&
+    typeof pais.capital === "string" &&
+    validarMoedas(pais.moedas)
+  );
+}
+
+function validarPaisDetalhe(pais) {
+  return (
+    validarPaisBusca(pais) &&
+    typeof pais.codigoIso2 === "string" &&
+    typeof pais.subregiao === "string" &&
+    Array.isArray(pais.fusosHorarios) &&
+    pais.fusosHorarios.every((fuso) => typeof fuso === "string") &&
+    Array.isArray(pais.codigosTelefonicos) &&
+    pais.codigosTelefonicos.every((codigo) => typeof codigo === "string") &&
+    (pais.area === null || Number.isFinite(pais.area)) &&
+    typeof pais.gentilico === "string" &&
+    typeof pais.mapaGoogle === "string"
   );
 }
 
@@ -32,7 +80,11 @@ function formatarHorario(salvoEm) {
 export { formatarHorario };
 
 export function salvarUltimaBusca(filtros, paises) {
-  if (!Array.isArray(paises)) {
+  if (
+    !ehObjeto(filtros) ||
+    !Array.isArray(paises) ||
+    !paises.every(validarPaisBusca)
+  ) {
     throw new TypeError("Não foi possível guardar a busca: os resultados são inválidos.");
   }
 
@@ -76,6 +128,18 @@ export function obterUltimaBusca(filtros) {
     });
   }
 
+  if (
+    !ehObjeto(registro) ||
+    !validarRegistro(registro) ||
+    !ehObjeto(registro.filtros) ||
+    typeof registro.filtros.idioma !== "string" ||
+    typeof registro.filtros.moeda !== "string" ||
+    !Array.isArray(registro.paises) ||
+    !registro.paises.every(validarPaisBusca)
+  ) {
+    throw new Error("A busca salva está incompleta e não pode ser exibida.");
+  }
+
   const filtrosNormalizados = {
     idioma: normalizarFiltro(filtros.idioma),
     moeda: normalizarFiltro(filtros.moeda),
@@ -86,19 +150,50 @@ export function obterUltimaBusca(filtros) {
 
   if (!filtrosCorrespondem) return null;
 
-  if (!validarRegistro(registro) || !Array.isArray(registro.paises)) {
-    throw new Error("A busca salva está incompleta e não pode ser exibida.");
-  }
-
   return {
     paises: registro.paises,
     salvoEm: registro.salvoEm,
   };
 }
 
+function limitarDetalhesSalvos(chaveAtual) {
+  const registros = [];
+
+  for (let indice = 0; indice < localStorage.length; indice += 1) {
+    const chave = localStorage.key(indice);
+    if (!chave || !chave.startsWith(CHAVE_DETALHE)) continue;
+
+    const conteudo = localStorage.getItem(chave);
+    let registro;
+    try {
+      registro = JSON.parse(conteudo);
+    } catch {
+      registro = null;
+    }
+
+    registros.push({
+      chave,
+      salvoEm: validarRegistro(registro) ? Date.parse(registro.salvoEm) : 0,
+    });
+  }
+
+  if (registros.length <= MAX_DETALHES_SALVOS) return;
+
+  registros.sort(
+    (a, b) =>
+      a.salvoEm - b.salvoEm ||
+      Number(a.chave === chaveAtual) - Number(b.chave === chaveAtual),
+  );
+
+  const quantidadeRemover = registros.length - MAX_DETALHES_SALVOS;
+  for (const registro of registros.slice(0, quantidadeRemover)) {
+    localStorage.removeItem(registro.chave);
+  }
+}
+
 export function salvarDetalhe(codigo, pais) {
   const codigoNormalizado = String(codigo || "").trim().toUpperCase();
-  if (!codigoNormalizado || !pais || typeof pais !== "object" || Array.isArray(pais)) {
+  if (!codigoNormalizado || !validarPaisDetalhe(pais)) {
     throw new TypeError("Não foi possível guardar o detalhe: os dados do país são inválidos.");
   }
 
@@ -113,6 +208,7 @@ export function salvarDetalhe(codigo, pais) {
       `${CHAVE_DETALHE}${encodeURIComponent(codigoNormalizado)}`,
       JSON.stringify(registro),
     );
+    limitarDetalhesSalvos(`${CHAVE_DETALHE}${encodeURIComponent(codigoNormalizado)}`);
   } catch (erro) {
     throw new Error("Não foi possível guardar os detalhes para uso sem internet.", {
       cause: erro,
@@ -149,9 +245,7 @@ export function obterDetalhe(codigo) {
   if (
     !validarRegistro(registro) ||
     registro.codigo !== codigoNormalizado ||
-    !registro.pais ||
-    typeof registro.pais !== "object" ||
-    Array.isArray(registro.pais)
+    !validarPaisDetalhe(registro.pais)
   ) {
     throw new Error("Os detalhes salvos estão incompletos e não podem ser exibidos.");
   }

@@ -250,6 +250,7 @@ export function pagina(app, parametros = {}) {
           : `${quantidade} países encontrados.`;
       }
       await atualizarEstadoFavoritos(lista, mensagem);
+      if (saiuDaTela(endereco, elementoPagina) || numeroBusca !== buscaAtual) return;
 
       try {
         salvarUltimaBusca({ idioma, moeda }, paises);
@@ -281,6 +282,7 @@ export function pagina(app, parametros = {}) {
               : `${quantidade} países encontrados na última busca.`);
           mensagem.setAttribute("role", "status");
           await atualizarEstadoFavoritos(lista, mensagem);
+          if (saiuDaTela(endereco, elementoPagina) || numeroBusca !== buscaAtual) return;
           if (quantidade === 0) {
             const vazio = document.createElement("p");
             vazio.className = "busca__vazio";

@@ -17,6 +17,11 @@
   color: var(--cor-texto-principal);
 }
 
+.favoritos__aviso {
+  margin: 0;
+  color: var(--cor-texto-secundario);
+}
+
 .favoritos__lista {
   display: flex;
   flex-direction: column;

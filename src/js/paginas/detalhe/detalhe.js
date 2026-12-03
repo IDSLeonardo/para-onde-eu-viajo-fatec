@@ -183,6 +183,7 @@ export async function pagina(app, parametros = {}) {
     paisAtual = pais;
     renderizarPais(pais, titulo, bandeira, dados);
     await carregarEstadoFavorito(pais, botaoFavorito, mensagem);
+    if (!elementoPagina.isConnected || window.location.hash !== endereco) return;
     try {
       salvarDetalhe(codigo, pais);
       if (mensagem.getAttribute("role") !== "alert") mensagem.textContent = "";

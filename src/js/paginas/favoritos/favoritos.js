@@ -68,6 +68,10 @@ export async function pagina(app) {
     <section class="pagina-favoritos" aria-labelledby="favoritos-titulo">
       <header class="favoritos__cabecalho">
         <h1 id="favoritos-titulo">Meus favoritos</h1>
+        <p class="favoritos__aviso">
+          Seus favoritos ficam salvos neste dispositivo. Para consultar detalhes sem internet,
+          abra o país enquanto estiver conectado.
+        </p>
       </header>
 
       <p class="favoritos__mensagem" role="status" aria-live="polite">
