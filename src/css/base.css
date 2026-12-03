@@ -42,6 +42,7 @@ body {
   overflow-x: hidden;
 }
 
+/* Mantém o menu visível e respeita a área do celular. */
 #menu {
   flex: 0 0 auto;
   background-color: var(--cor-fundo-cartao);
@@ -49,27 +50,33 @@ body {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-/* Organiza as opções para facilitar o toque. */
+/* Barra de navegação */
 .navbar {
   display: flex;
   justify-content: space-around;
   align-items: stretch;
-  padding: var(--espaco-pequeno) 4px;
-  gap: 4px;
+  padding: 6px var(--espaco-pequeno);
+  gap: 6px;
 }
 
 .navbar__link {
+  position: relative;
   flex: 1 1 0;
   min-width: 0;
+  min-height: 48px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 4px;
-  padding: 6px 4px;
+  padding: 8px 4px 6px;
   border-radius: var(--raio-borda);
   text-decoration: none;
   color: var(--cor-texto-secundario);
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease,
+    transform 0.1s ease;
 }
 
 .navbar__icone {
@@ -79,20 +86,50 @@ body {
 }
 
 .navbar__texto {
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 600;
+  line-height: 1.1;
   text-align: center;
 }
 
-.navbar__link:hover,
-.navbar__link--ativo {
+.navbar__link:hover {
+  color: var(--cor-texto-principal);
+  background-color: var(--cor-fundo-secundario);
+}
+
+.navbar__link:active {
+  transform: scale(0.96);
+}
+
+/* Identifica a seção aberta na navegação. */
+.navbar__link--ativo,
+.navbar__link--ativo:hover {
   color: var(--cor-destaque);
   background-color: var(--cor-destaque-suave);
 }
 
+.navbar__link--ativo::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 28%;
+  right: 28%;
+  height: 2.5px;
+  border-radius: 999px;
+  background-color: var(--cor-destaque);
+}
+
+.navbar__link--ativo .navbar__texto {
+  font-weight: 700;
+}
+
+.navbar__link--ativo svg {
+  stroke-width: 2.25;
+}
+
 .navbar__link:focus-visible {
   outline: none;
-  box-shadow: var(--sombra-foco);
+  box-shadow: inset 0 0 0 2px var(--cor-destaque);
 }
 
 /* Mantém títulos e textos fáceis de ler. */
@@ -133,7 +170,7 @@ a:focus-visible {
   box-shadow: var(--sombra-foco);
 }
 
-/* Padroniza os campos. */
+/* Padroniza os campos e destaca quando estão em uso. */
 input,
 select,
 button {
