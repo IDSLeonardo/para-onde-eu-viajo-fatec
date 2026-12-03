@@ -1,5 +1,6 @@
-/* Cria a silhueta visual do estado carregando, seguindo o mesmo tamanho de um cartão de país para a tela não "pular" quando, quando os dados chegarem da API. */
+/* Silhueta do carregamento que preserva o espaço do cartão e evita pulos no layout. */
 
+/* Organiza os cartões de carregamento em uma lista vertical. */
 .esqueleto-lista {
   display: flex;
   flex-direction: column;
@@ -11,6 +12,7 @@
   min-width: 0;
 }
 
+/* Mantém o texto acessível sem exibi-lo visualmente. */
 .esqueleto__oculto {
   position: absolute;
   left: -9999px;
@@ -18,6 +20,7 @@
   pointer-events: none;
 }
 
+/* Preserva a estrutura do cartão enquanto os dados carregam. */
 .esqueleto__cartao {
   display: flex;
   align-items: center;
@@ -27,18 +30,28 @@
   padding: var(--espaco-medio);
 
   border: 1px solid var(--cor-borda);
-  border-radius: var(--raio-grande);
-
+  border-radius: var(--raio-borda);
   background-color: var(--cor-fundo-cartao);
+  box-shadow: var(--sombra-padrao);
+}
 
-  animation: esqueleto-pulso 1.4s ease-in-out infinite;
+/* Cria o brilho das formas que representam imagem e texto. */
+.esqueleto__bandeira,
+.esqueleto__linha {
+  background: linear-gradient(
+    90deg,
+    var(--cor-fundo-secundario) 25%,
+    var(--cor-borda) 50%,
+    var(--cor-fundo-secundario) 75%
+  );
+  background-size: 200% 100%;
+  animation: esqueleto-shimmer 1.6s ease-in-out infinite;
 }
 
 .esqueleto__bandeira {
-  flex: 0 0 40px;
-  min-height: 28px;
-  border-radius: var(--raio-borda);
-  background-color: var(--cor-fundo-secundario);
+  flex: 0 0 44px;
+  min-height: 30px;
+  border-radius: 8px;
 }
 
 .esqueleto__linhas {
@@ -52,26 +65,27 @@
 .esqueleto__linha {
   flex: 0 0 14px;
   border-radius: 6px;
-  background-color: var(--cor-fundo-secundario);
 }
 
 .esqueleto__linha--curta {
-  max-width: 60%;
+  max-width: 58%;
 }
 
-@keyframes esqueleto-pulso {
-  0%,
+@keyframes esqueleto-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
   100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.45;
+    background-position: -200% 0;
   }
 }
 
+/* Remove a animação para respeitar a preferência por menos movimento. */
 @media (prefers-reduced-motion: reduce) {
-  .esqueleto__cartao {
+  .esqueleto__bandeira,
+  .esqueleto__linha {
     animation: none;
+    background: var(--cor-fundo-secundario);
   }
 }
