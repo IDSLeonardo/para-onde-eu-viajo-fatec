@@ -2,7 +2,7 @@
 .pagina-inicio {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-grande);
+  gap: 14px;
   min-width: 0;
 }
 
@@ -11,23 +11,40 @@
   display: flex;
   flex-direction: column;
   gap: var(--espaco-pequeno);
-  padding: var(--espaco-medio);
-  background-color: var(--cor-oceano-suave);
-  border-radius: var(--raio-grande);
+  padding: 14px var(--espaco-medio);
+  background-color: var(--cor-fundo-cartao);
   border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-grande);
+  box-shadow: var(--sombra-padrao);
+}
+
+.inicio__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-pequeno);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--cor-borda);
 }
 
 /* Marca, título e subtítulo da página inicial */
 .inicio__marca {
-  font-size: 0.75rem;
+  font-family: var(--fonte-titulo);
+  font-size: 0.9375rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--cor-oceano);
-  display: inline-flex;
+  color: var(--cor-destaque);
+}
+
+.inicio__bussola {
+  flex: 0 0 34px;
+  min-height: 34px;
+  display: flex;
   align-items: center;
-  gap: 6px;
-  align-self: flex-start;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--cor-borda);
+  background-color: var(--cor-destaque-suave);
+  color: var(--cor-destaque);
 }
 
 .inicio__titulo {
@@ -35,8 +52,13 @@
   color: var(--cor-texto-principal);
 }
 
+.inicio__titulo-destaque {
+  color: var(--cor-destaque);
+}
+
 .inicio__subtitulo {
   margin: 0;
+  font-size: 0.9375rem;
   color: var(--cor-texto-secundario);
 }
 
@@ -44,15 +66,45 @@
 .inicio__formulario {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-medio);
+  gap: 12px;
   min-width: 0;
+  padding: 14px var(--espaco-medio);
+  background-color: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-grande);
+  box-shadow: var(--sombra-padrao);
+}
+
+/* Cabeçalho interno do cartão de filtros */
+.inicio__filtros-topo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--cor-borda);
+}
+
+.inicio__filtros-titulo {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cor-texto-principal);
+}
+
+.inicio__filtros-dica {
+  font-family: var(--fonte-mono);
+  font-size: 0.75rem;
+  color: var(--cor-texto-suave);
 }
 
 .inicio__campo {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--cor-texto-principal);
   min-width: 0;
@@ -75,22 +127,25 @@
 /* Botão principal da página inicial */
 .inicio__botao {
   align-self: stretch;
+  margin-top: 2px;
 }
 
 /* Atalhos rápidos de viagem */
 .inicio__atalhos {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding-top: var(--espaco-medio);
-  border-top: 1px solid var(--cor-borda);
+  gap: 8px;
+  padding-top: 4px;
   min-width: 0;
 }
 
 .inicio__atalhos-titulo {
   margin: 0;
-  font-size: 0.8125rem;
+  font-family: var(--fonte-mono);
+  font-size: 0.75rem;
   font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--cor-texto-suave);
 }
 
@@ -105,10 +160,10 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 8px 14px;
+  padding: 6px 14px;
   border: 1px solid var(--cor-borda);
   border-radius: 999px;
-  background-color: var(--cor-fundo-secundario);
+  background-color: var(--cor-fundo-cartao);
   color: var(--cor-texto-principal);
   font-size: 0.875rem;
   font-weight: 600;
@@ -120,7 +175,7 @@
     transform 0.1s ease;
 }
 
-  /* Destaques dos atalhos ao passar o mouse ou usar o teclado */
+/* Destaques dos atalhos ao passar o mouse ou usar o teclado */
 .inicio__chip:hover {
   background-color: var(--cor-oceano-suave);
   border-color: var(--cor-oceano);

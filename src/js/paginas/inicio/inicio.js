@@ -15,30 +15,66 @@ export function pagina(app) {
   app.innerHTML = `
     <section class="pagina-inicio" aria-labelledby="inicio-titulo">
       <header class="inicio__cabecalho">
-                <span class="inicio__marca">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"></circle>
-            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
-          </svg>
-          Rota Mundo
-        </span>
-        <h1 class="inicio__titulo" id="inicio-titulo">Para onde eu viajo?</h1>
+        <div class="inicio__topo">
+          <span class="inicio__marca">Rota Mundo</span>
+          <span class="inicio__bussola" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+            </svg>
+          </span>
+        </div>
+        <h1 class="inicio__titulo" id="inicio-titulo">
+          Para onde <span class="inicio__titulo-destaque">eu viajo?</span>
+        </h1>
         <p class="inicio__subtitulo">Que país combina com o idioma e a moeda que eu procuro?</p>
       </header>
 
       <form class="inicio__formulario" novalidate>
+        <div class="inicio__filtros-topo">
+          <span class="inicio__filtros-titulo">Filtros de destino</span>
+          <span class="inicio__filtros-dica">Preencha um ou ambos</span>
+        </div>
+
         <label class="inicio__campo">
           Idioma
-          <input name="idioma" type="text" autocomplete="off" placeholder="Ex.: Português ou Inglês">
+          <span class="campo-icone">
+            <span class="campo-icone__svg" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+            </span>
+            <input name="idioma" type="text" autocomplete="off" placeholder="Ex.: Português ou Inglês">
+          </span>
         </label>
+
         <label class="inicio__campo">
           Moeda
-          <input name="moeda" type="text" autocomplete="off" placeholder="Ex.: Euro, Real ou EUR">
+          <span class="campo-icone">
+            <span class="campo-icone__svg" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"></path>
+                <path d="M12 18V6"></path>
+              </svg>
+            </span>
+            <input name="moeda" type="text" autocomplete="off" placeholder="Ex.: Euro, Real ou EUR">
+          </span>
         </label>
+
         <p class="inicio__erro" role="alert" hidden></p>
-        <button class="inicio__botao botao--destaque" type="submit">Explorar destinos</button>
+        <button class="inicio__botao botao--destaque" type="submit">
+          Explorar destinos
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
       </form>
-            <div class="inicio__atalhos" aria-labelledby="atalhos-titulo">
+
+      <div class="inicio__atalhos" aria-labelledby="atalhos-titulo">
         <p class="inicio__atalhos-titulo" id="atalhos-titulo">Combinações populares</p>
         <div class="inicio__chips">
           <button class="inicio__chip" type="button" data-idioma="Português" data-moeda="EUR">
