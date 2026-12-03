@@ -1,4 +1,4 @@
-/* Container principal, pagina de inicio */
+/* Container principal da página inicial */
 .pagina-inicio {
   display: flex;
   flex-direction: column;
@@ -6,23 +6,28 @@
   min-width: 0;
 }
 
-/* Cabeçalho da página de inicio */
+/* Cabeçalho da página inicial */
 .inicio__cabecalho {
   display: flex;
   flex-direction: column;
   gap: var(--espaco-pequeno);
   padding: var(--espaco-medio);
-  background-color: var(--cor-destaque-suave);
+  background-color: var(--cor-oceano-suave);
   border-radius: var(--raio-grande);
+  border: 1px solid var(--cor-borda);
 }
 
-/* Marca, título e subtítulo da página de inicio */
+/* Marca, título e subtítulo da página inicial */
 .inicio__marca {
   font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--cor-destaque);
+  color: var(--cor-oceano);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
 }
 
 .inicio__titulo {
@@ -35,7 +40,7 @@
   color: var(--cor-texto-secundario);
 }
 
-/* Formulário de filtros da página de inicio */
+/* Formulário de filtros da página inicial */
 .inicio__formulario {
   display: flex;
   flex-direction: column;
@@ -53,7 +58,7 @@
   min-width: 0;
 }
 
-/* Mensagem de validação */
+/* Mensagem exibida quando há um erro de validação */
 .inicio__erro {
   margin: 0;
   padding: var(--espaco-pequeno) var(--espaco-medio);
@@ -67,7 +72,66 @@
   display: none;
 }
 
-/* Botão principal da página de inicio */
+/* Botão principal da página inicial */
 .inicio__botao {
   align-self: stretch;
+}
+
+/* Atalhos rápidos de viagem */
+.inicio__atalhos {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: var(--espaco-medio);
+  border-top: 1px solid var(--cor-borda);
+  min-width: 0;
+}
+
+.inicio__atalhos-titulo {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--cor-texto-suave);
+}
+
+.inicio__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-pequeno);
+  min-width: 0;
+}
+
+.inicio__chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 999px;
+  background-color: var(--cor-fundo-secundario);
+  color: var(--cor-texto-principal);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.1s ease;
+}
+
+  /* Destaques dos atalhos ao passar o mouse ou usar o teclado */
+.inicio__chip:hover {
+  background-color: var(--cor-oceano-suave);
+  border-color: var(--cor-oceano);
+  color: var(--cor-oceano);
+}
+
+.inicio__chip:active {
+  transform: scale(0.97);
+}
+
+.inicio__chip:focus-visible {
+  outline: none;
+  box-shadow: var(--sombra-foco);
 }
