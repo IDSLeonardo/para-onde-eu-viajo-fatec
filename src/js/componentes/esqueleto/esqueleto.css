@@ -1,0 +1,77 @@
+/* Cria a silhueta visual do estado carregando, seguindo o mesmo tamanho de um cartão de país para a tela não "pular" quando, quando os dados chegarem da API. */
+
+.esqueleto-lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-medio);
+
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.esqueleto__oculto {
+  position: absolute;
+  left: -9999px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.esqueleto__cartao {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-medio);
+  min-width: 0;
+
+  padding: var(--espaco-medio);
+
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-grande);
+
+  background-color: var(--cor-fundo-cartao);
+
+  animation: esqueleto-pulso 1.4s ease-in-out infinite;
+}
+
+.esqueleto__bandeira {
+  flex: 0 0 40px;
+  min-height: 28px;
+  border-radius: var(--raio-borda);
+  background-color: var(--cor-fundo-secundario);
+}
+
+.esqueleto__linhas {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-pequeno);
+}
+
+.esqueleto__linha {
+  flex: 0 0 14px;
+  border-radius: 6px;
+  background-color: var(--cor-fundo-secundario);
+}
+
+.esqueleto__linha--curta {
+  max-width: 60%;
+}
+
+@keyframes esqueleto-pulso {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esqueleto__cartao {
+    animation: none;
+  }
+}
